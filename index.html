@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerFit | Персональний тренер</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#0a0a0a;--dark:#111;--dark2:#1a1a1a;--dark3:#222;
+  --accent:#e8ff00;--accent2:#c8df00;--white:#fff;--gray:#888;--gray2:#444;
+  --red:#ff3333;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--black);color:var(--white);line-height:1.6}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:68px;background:rgba(10,10,10,0.95);border-bottom:1px solid #222}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:3px;color:var(--accent);text-decoration:none}
+.nav-links{display:flex;gap:32px}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:1px;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta{background:var(--accent);color:var(--black);padding:10px 24px;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:background .2s}
+.nav-cta:hover{background:var(--accent2)}
+
+/* HERO — full screen split */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:68px}
+.hero-left{background:var(--dark2);display:flex;flex-direction:column;justify-content:center;padding:80px 64px;position:relative;overflow:hidden}
+.hero-left::before{content:'';position:absolute;top:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,255,0,0.08) 0%,transparent 70%);border-radius:50%}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;background:#1e1e00;border:1px solid rgba(232,255,0,0.3);border-radius:2px;padding:6px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:28px;width:fit-content}
+.hero-tag span{width:6px;height:6px;background:var(--accent);border-radius:50%;animation:blink 1.5s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:86px;line-height:.95;letter-spacing:2px;margin-bottom:24px}
+.hero h1 span{color:var(--accent);display:block}
+.hero-sub{font-size:15px;color:var(--gray);max-width:380px;margin-bottom:40px;line-height:1.8}
+.hero-btns{display:flex;gap:14px}
+.btn-yellow{background:var(--accent);color:var(--black);padding:16px 32px;border-radius:4px;font-weight:700;font-size:14px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all .2s;border:none;cursor:pointer}
+.btn-yellow:hover{background:var(--accent2);transform:translateY(-2px)}
+.btn-ghost{background:transparent;color:var(--white);padding:16px 32px;border-radius:4px;font-weight:600;font-size:14px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;border:1px solid #444;transition:all .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.hero-right{background:var(--black);display:flex;flex-direction:column;justify-content:flex-end;padding:0;position:relative;overflow:hidden}
+.hero-img-bg{width:100%;height:100%;background:linear-gradient(180deg,#111 0%,#000 100%);display:flex;align-items:center;justify-content:center;font-size:160px;opacity:.15;position:absolute;top:0;left:0}
+.hero-stats{position:relative;z-index:1;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#333}
+.stat-box{background:var(--dark2);padding:28px 24px}
+.stat-n{font-family:'Bebas Neue',sans-serif;font-size:52px;color:var(--accent);line-height:1}
+.stat-l{font-size:12px;color:var(--gray);letter-spacing:1px;text-transform:uppercase;margin-top:4px}
+
+/* TICKER */
+.ticker{background:var(--accent);overflow:hidden;padding:14px 0;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:0;animation:ticker 20s linear infinite}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.ticker-item{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:3px;color:var(--black);padding:0 32px}
+.ticker-dot{color:rgba(0,0,0,0.4)}
+
+/* SERVICES */
+.services{padding:100px 48px;background:var(--dark)}
+.s-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:60px}
+.s-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.s-title{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1}
+.s-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2a2a2a}
+.s-card{background:var(--dark2);padding:36px 28px;transition:background .2s;cursor:default}
+.s-card:hover{background:var(--dark3)}
+.s-num{font-family:'Bebas Neue',sans-serif;font-size:48px;color:#333;line-height:1;margin-bottom:16px}
+.s-card h3{font-size:17px;font-weight:700;margin-bottom:10px;text-transform:uppercase;letter-spacing:.5px}
+.s-card p{font-size:13px;color:var(--gray);line-height:1.7}
+.s-card:hover .s-num{color:var(--accent)}
+
+/* PROCESS */
+.process{padding:100px 48px;background:var(--black)}
+.p-title{font-family:'Bebas Neue',sans-serif;font-size:56px;margin-bottom:60px}
+.p-steps{display:flex;gap:0;position:relative}
+.p-steps::before{content:'';position:absolute;top:28px;left:28px;right:28px;height:1px;background:var(--gray2)}
+.p-step{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 16px;position:relative}
+.p-icon{width:56px;height:56px;background:var(--dark2);border:2px solid var(--gray2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:20px;position:relative;z-index:1;transition:all .3s}
+.p-step:hover .p-icon{border-color:var(--accent);background:#1e1e00}
+.p-step h4{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.p-step p{font-size:12px;color:var(--gray);line-height:1.6}
+
+/* PRICING */
+.pricing{padding:100px 48px;background:var(--dark)}
+.pr-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#2a2a2a;margin-top:60px}
+.pr-card{background:var(--dark2);padding:40px 32px;position:relative}
+.pr-card.featured{background:var(--accent)}
+.pr-badge{position:absolute;top:20px;right:20px;background:var(--black);color:var(--accent);font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 10px;border-radius:2px}
+.pr-card.featured .pr-badge{background:var(--black);color:var(--accent)}
+.pr-name{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gray);margin-bottom:12px}
+.pr-card.featured .pr-name{color:rgba(0,0,0,0.6)}
+.pr-price{font-family:'Bebas Neue',sans-serif;font-size:64px;line-height:1;margin-bottom:4px}
+.pr-card.featured .pr-price{color:var(--black)}
+.pr-per{font-size:12px;color:var(--gray);margin-bottom:28px}
+.pr-card.featured .pr-per{color:rgba(0,0,0,0.6)}
+.pr-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.pr-list li{font-size:13px;color:var(--gray);display:flex;align-items:center;gap:8px}
+.pr-card.featured .pr-list li{color:rgba(0,0,0,0.8)}
+.pr-list li::before{content:'→';color:var(--accent);font-weight:700;flex-shrink:0}
+.pr-card.featured .pr-list li::before{color:var(--black)}
+.pr-btn{display:block;text-align:center;padding:14px;border-radius:4px;font-weight:700;font-size:13px;text-decoration:none;letter-spacing:1px;text-transform:uppercase;transition:all .2s}
+.pr-btn-dark{background:var(--accent);color:var(--black)}
+.pr-btn-dark:hover{background:var(--accent2)}
+.pr-btn-outline{background:transparent;color:var(--black);border:2px solid var(--black)}
+.pr-btn-outline:hover{background:var(--black);color:var(--accent)}
+.pr-btn-light{background:transparent;color:var(--white);border:1px solid #444}
+.pr-btn-light:hover{border-color:var(--accent);color:var(--accent)}
+
+/* CONTACT */
+.contact{padding:100px 48px;background:var(--black);display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.c-left h2{font-family:'Bebas Neue',sans-serif;font-size:72px;line-height:.95;margin-bottom:24px}
+.c-left h2 span{color:var(--accent)}
+.c-left p{font-size:15px;color:var(--gray);max-width:400px;margin-bottom:36px}
+.c-phone{display:flex;align-items:center;gap:16px;text-decoration:none;margin-bottom:20px}
+.c-phone-icon{width:52px;height:52px;background:var(--dark2);border:1px solid #333;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.c-phone-num{font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--white);letter-spacing:1px}
+.c-phone-label{font-size:11px;color:var(--gray);text-transform:uppercase;letter-spacing:1px}
+.c-right{background:var(--dark2);border:1px solid #2a2a2a;border-radius:4px;padding:40px}
+.c-right h3{font-family:'Bebas Neue',sans-serif;font-size:28px;margin-bottom:24px;letter-spacing:1px}
+.form-group{margin-bottom:16px}
+.form-group input,.form-group select{width:100%;background:var(--dark3);border:1px solid #333;border-radius:4px;padding:14px 16px;font-size:14px;color:var(--white);font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--accent)}
+.form-group select option{background:var(--dark2)}
+.form-submit{width:100%;background:var(--accent);color:var(--black);border:none;padding:16px;border-radius:4px;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:background .2s;font-family:'Inter',sans-serif}
+.form-submit:hover{background:var(--accent2)}
+
+/* FOOTER */
+footer{background:var(--dark2);border-top:1px solid #222;padding:28px 48px;display:flex;align-items:center;justify-content:space-between}
+.f-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--accent)}
+.f-copy{font-size:12px;color:var(--gray)}
+.f-socials{display:flex;gap:12px}
+.f-soc{width:36px;height:36px;background:#222;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:16px;text-decoration:none;transition:background .2s}
+.f-soc:hover{background:var(--accent)}
+
+/* HAMBURGER */
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.nav-hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.nav-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-hamburger.open span:nth-child(2){opacity:0}
+.nav-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-mobile{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(17,17,17,0.99);border-bottom:1px solid #333;padding:16px 20px;flex-direction:column;z-index:99}
+.nav-mobile.open{display:flex}
+.nav-mobile a{color:var(--gray);text-decoration:none;font-size:14px;font-weight:500;letter-spacing:1px;text-transform:uppercase;padding:14px 0;border-bottom:1px solid #2a2a2a;transition:color .2s}
+.nav-mobile a:hover{color:var(--accent)}
+.nav-mobile a:last-child{border:none;margin-top:8px;background:var(--accent);color:var(--black);padding:14px;text-align:center;font-weight:700}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:0 20px}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .hero{grid-template-columns:1fr;min-height:auto}
+  .hero-left{padding:48px 24px 36px}
+  .hero h1{font-size:56px}
+  .hero-right{min-height:280px}
+  .ticker{display:none}
+  .services{padding:60px 20px}
+  .s-header{flex-direction:column;align-items:flex-start;gap:8px}
+  .s-title{font-size:40px}
+  .s-grid{grid-template-columns:1fr}
+  .process{padding:60px 20px}
+  .p-steps{flex-direction:column;gap:0}
+  .p-steps::before{display:none}
+  .p-step{flex-direction:row;text-align:left;gap:16px;padding:16px 0;border-bottom:1px solid #222;align-items:flex-start}
+  .p-step:last-child{border:none}
+  .p-icon{flex-shrink:0;margin-bottom:0}
+  .pricing{padding:60px 20px}
+  .pr-grid{grid-template-columns:1fr;gap:0}
+  .contact{padding:60px 20px;grid-template-columns:1fr;gap:40px}
+  .c-left h2{font-size:50px}
+  footer{padding:20px;flex-wrap:wrap;gap:10px;justify-content:center;text-align:center}
+  .f-copy{width:100%}
+}
+@media(max-width:520px){
+  .hero h1{font-size:44px}
+  .hero-btns{flex-direction:column}
+  .btn-yellow,.btn-ghost{text-align:center}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .p-title{font-size:38px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">PowerFit</a>
+  <div class="nav-links">
+    <a href="#services">Програми</a>
+    <a href="#process">Як працюємо</a>
+    <a href="#pricing">Ціни</a>
+    <a href="#contact">Контакти</a>
+  </div>
+  <a href="tel:+380991234567" class="nav-cta">📞 Записатись</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Меню"><span></span><span></span><span></span></button>
+</nav>
+<div class="nav-mobile" id="mobileNav">
+  <a href="#services" onclick="closeMob()">Програми</a>
+  <a href="#process" onclick="closeMob()">Як працюємо</a>
+  <a href="#pricing" onclick="closeMob()">Ціни</a>
+  <a href="#contact" onclick="closeMob()">Контакти</a>
+  <a href="tel:+380991234567" onclick="closeMob()">📞 Записатись</a>
+</div>
+<script>
+const btn=document.getElementById('hamburger');
+const mob=document.getElementById('mobileNav');
+btn.addEventListener('click',()=>{btn.classList.toggle('open');mob.classList.toggle('open');});
+function closeMob(){btn.classList.remove('open');mob.classList.remove('open');}
+</script>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span></span>Персональний тренер · Чернівці</div>
+    <h1>ЗМІНИ<span>СВОЄ ТІЛО</span>НАЗАВЖДИ</h1>
+    <p class="hero-sub">Індивідуальні програми тренувань та харчування. Результат гарантований або повернемо гроші.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-yellow">Безкоштовне заняття</a>
+      <a href="#services" class="btn-ghost">Програми →</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-img-bg">💪</div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="stat-n">500+</div><div class="stat-l">Клієнтів</div></div>
+      <div class="stat-box"><div class="stat-n">7</div><div class="stat-l">Років досвіду</div></div>
+      <div class="stat-box"><div class="stat-n">98%</div><div class="stat-l">Результат</div></div>
+      <div class="stat-box"><div class="stat-n">24/7</div><div class="stat-l">Підтримка</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">СИЛОВІ ТРЕНУВАННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">СХУДНЕННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">НАБІР МАСИ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">КАРДІО <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">ПЛАН ХАРЧУВАННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">ОНЛАЙН ТРЕНУВАННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">СИЛОВІ ТРЕНУВАННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">СХУДНЕННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">НАБІР МАСИ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">КАРДІО <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">ПЛАН ХАРЧУВАННЯ <span class="ticker-dot">✦</span></span>
+    <span class="ticker-item">ОНЛАЙН ТРЕНУВАННЯ <span class="ticker-dot">✦</span></span>
+  </div>
+</div>
+
+<section class="services" id="services">
+  <div class="s-header">
+    <div>
+      <div class="s-label">Що ми пропонуємо</div>
+      <div class="s-title">ПРОГРАМИ<br>ТРЕНУВАНЬ</div>
+    </div>
+  </div>
+  <div class="s-grid">
+    <div class="s-card"><div class="s-num">01</div><h3>Схуднення</h3><p>Ефективні програми для спалювання жиру з урахуванням вашого типу тіла та способу життя.</p></div>
+    <div class="s-card"><div class="s-num">02</div><h3>Набір маси</h3><p>Програми для збільшення м'язової маси з правильним харчуванням та відновленням.</p></div>
+    <div class="s-card"><div class="s-num">03</div><h3>Силові тренування</h3><p>Розвиток сили та витривалості. Робота з власною вагою та вільними вагами.</p></div>
+    <div class="s-card"><div class="s-num">04</div><h3>Кардіо програми</h3><p>Покращення серцево-судинної системи, витривалості та загального тонусу організму.</p></div>
+    <div class="s-card"><div class="s-num">05</div><h3>План харчування</h3><p>Індивідуальне меню з урахуванням ваших цілей, смаків та бюджету.</p></div>
+    <div class="s-card"><div class="s-num">06</div><h3>Онлайн тренування</h3><p>Займайтесь вдома або в дорозі. Відео-зв'язок, програма та підтримка 24/7.</p></div>
+  </div>
+</section>
+
+<section class="process" id="process">
+  <div class="p-title">ЯК МИ ПРАЦЮЄМО</div>
+  <div class="p-steps">
+    <div class="p-step"><div class="p-icon">📋</div><h4>Консультація</h4><p>Безкоштовна зустріч, оцінка форми та постановка цілей</p></div>
+    <div class="p-step"><div class="p-icon">🎯</div><h4>Програма</h4><p>Індивідуальний план тренувань та харчування</p></div>
+    <div class="p-step"><div class="p-icon">💪</div><h4>Тренування</h4><p>Щотижневі заняття під особистим контролем тренера</p></div>
+    <div class="p-step"><div class="p-icon">📊</div><h4>Контроль</h4><p>Щомісячні заміри та коригування програми</p></div>
+    <div class="p-step"><div class="p-icon">🏆</div><h4>Результат</h4><p>Досягнення цілі та підтримка у довгостроковій перспективі</p></div>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="s-label">Прозорі ціни</div>
+  <div class="s-title">ОБЕРІТЬ ПЛАН</div>
+  <div class="pr-grid">
+    <div class="pr-card">
+      <div class="pr-name">Старт</div>
+      <div class="pr-price">1 200</div>
+      <div class="pr-per">грн / місяць</div>
+      <ul class="pr-list">
+        <li>4 тренування на місяць</li>
+        <li>План харчування</li>
+        <li>Підтримка в чаті</li>
+      </ul>
+      <a href="#contact" class="pr-btn pr-btn-light">Обрати</a>
+    </div>
+    <div class="pr-card featured">
+      <div class="pr-badge">Популярний</div>
+      <div class="pr-name">Про</div>
+      <div class="pr-price">2 500</div>
+      <div class="pr-per">грн / місяць</div>
+      <ul class="pr-list">
+        <li>8 тренувань на місяць</li>
+        <li>Харчування + рецепти</li>
+        <li>Щотижневий контроль</li>
+        <li>Підтримка 24/7</li>
+      </ul>
+      <a href="#contact" class="pr-btn pr-btn-outline">Обрати</a>
+    </div>
+    <div class="pr-card">
+      <div class="pr-name">Максимум</div>
+      <div class="pr-price">4 000</div>
+      <div class="pr-per">грн / місяць</div>
+      <ul class="pr-list">
+        <li>Необмежено тренувань</li>
+        <li>Повний супровід</li>
+        <li>Спортивне харчування</li>
+        <li>Пріоритетна підтримка</li>
+      </ul>
+      <a href="#contact" class="pr-btn pr-btn-light">Обрати</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="c-left">
+    <h2>ПОЧНИ<br><span>СЬОГОДНІ</span></h2>
+    <p>Перше заняття безкоштовно. Без зобов'язань — просто приходь і подивись як це працює.</p>
+    <a href="tel:+380991234567" class="c-phone">
+      <div class="c-phone-icon">📞</div>
+      <div><div class="c-phone-label">Зателефонувати</div><div class="c-phone-num">(099) 123-45-67</div></div>
+    </a>
+    <a href="https://instagram.com" target="_blank" class="c-phone">
+      <div class="c-phone-icon">📸</div>
+      <div><div class="c-phone-label">Instagram</div><div class="c-phone-num">@trainer.cv</div></div>
+    </a>
+  </div>
+  <div class="c-right">
+    <h3>ЗАПИСАТИСЬ НА ТРЕНУВАННЯ</h3>
+    <div class="form-group"><input type="text" placeholder="Ваше ім'я"/></div>
+    <div class="form-group"><input type="tel" placeholder="Номер телефону"/></div>
+    <div class="form-group">
+      <select>
+        <option value="">Оберіть програму</option>
+        <option>Схуднення</option>
+        <option>Набір маси</option>
+        <option>Силові тренування</option>
+        <option>Онлайн тренування</option>
+      </select>
+    </div>
+    <button class="form-submit">Записатись безкоштовно →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="f-logo">PowerFit</div>
+  <div class="f-copy">© 2024 PowerFit · Персональний тренер · Чернівці</div>
+  <div class="f-socials">
+    <a href="#" class="f-soc">📸</a>
+    <a href="#" class="f-soc">👍</a>
+    <a href="#" class="f-soc">▶️</a>
+  </div>
+</footer>
+
+</body>
+</html>
